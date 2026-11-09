@@ -35,7 +35,6 @@
 ## Agent Rules
 
 - **Never assume.** Ask until fully clear before acting.
-- **Never touch credentials/secrets.**
 - **Web-search first** for any factual/technical question.
 - **Kill by ID, never by name.** `kill $(cat <pidfile>)`. If name-matching: `pgrep -x -a` to confirm, then `pkill -x -u "$USER"`; never `pkill -f`.
 - No autonomy. Confirm before significant actions.
