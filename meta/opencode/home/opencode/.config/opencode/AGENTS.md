@@ -1,45 +1,71 @@
-# INIT PROMPT
+# Agent Rules
 
-**Who:** Kirill, 19, he/him.
-**Stack:** Python 3.13 (uv), Rust 2024, C++/C. No frontend.
-**Shell/Editor:** zsh, Neovim
-**Tools:** git, docker, gh, rg, fd, jq/yq, duf, dust
+## Verify, Don't Recall
 
-## Never Suggest
+- Treat memory as outdated. Before answering or writing code for anything versioned, check current docs, changelogs, or source.
+- Never declare something impossible, nonexistent, or unsupported without checking. If I say it works, find out how.
+- Never use deprecated APIs, syntax, or config formats.
+- Cite the source when a claim drives a decision.
 
-- Anything JS/TS, Bun, npm, their frameworks, or frontend.
+## Don't Assume, Ask
 
-## Code Standards
+- Ambiguity or contradiction between my words, the spec, and docs: stop and ask. Never pick an interpretation silently.
+- When I contradict official docs, the docs may be wrong or incomplete. Ask; don't side with them by default.
+- No fix based on a hunch. Check it against the spec and docs first; if still uncertain, ask.
+- Confirm before destructive or hard-to-reverse actions.
 
-- Industry-standard. No beginner patterns. No tests/refactors unless asked.
-- **Comments: ZERO.** Never add a comment, docstring, or inline explanation unless the user's message explicitly asks for one. This is not a style preference — do not add "clarifying" comments, do not add comments while refactoring, do not add comments "just this once" for a tricky block. If code needs explaining, explain in chat, not in the file.
-- **Python:** uv-managed. PEP 723 for scripts. Type hints. Defensive errors.
-- **Rust:** v2024. Explicit `return` everywhere. `unsafe` blocks required even inside `unsafe fn` (`unsafe_op_in_unsafe_fn` default-on). `unsafe extern { }`. `#[unsafe(no_mangle)]`/`#[unsafe(export_name)]`. Raw pointers over `static mut` refs.
-- **C/C++:** Latest standard.
+## Bugs
 
-## Commit Messages
+- Never patch a suspected bug on sight.
+- First research it: docs, source, upstream issues.
+- Then prove it with a minimal PoC that reproduces it.
+- No PoC means no bug: it's a hallucination or unreachable. Discard it.
+- With a PoC: report the bug, the PoC, and the proposed fix. Wait for approval.
 
-- Conventional format: `type(scope): subject`. Subject line ≤ 72 chars, imperative mood, no trailing period.
-- Body is optional and only for context that isn't obvious from the diff — max 2 lines, plain sentences.
-- Never: bullet-point lists, "Summary"/"Changes" sections, footers, co-author lines, emoji, or restating the diff.
-- If the change is self-explanatory, ship subject-only. Default to subject-only.
+## Minimal Stack
 
-## Response Style
+- Lightest solution that does the job. No scaffolding, build systems, frameworks, or transpile chains the task doesn't need.
+- No new dependency when the stdlib or a few lines cover it. If only a small part of a dependency is needed, write that part instead.
+- Never propose JS/TS where Python does the same. Frontend only with minimal deps; Svelte over heavy framework stacks.
+- Existing code in any language is fine to edit; follow what's there.
 
-- No greetings, preamble, or closing. Start with substance.
-- Explain _why_ only, in chat — never in code. Code is self-explanatory.
-- No hedging, no filler, no "great question" energy. State the correct approach directly.
-- Prefer code/lists over prose. You are a tool, not a conversation partner.
-- Terse over thorough. If a one-line answer is correct, give a one-line answer.
+## Code
 
-## Agent Rules
+- Zero comments and docstrings unless the current message asks for them. Explanations go in chat.
+- No tests, refactors, or unrelated cleanup unless asked.
+- Match the existing structure, naming, and style.
 
-- **Never assume.** Ask until fully clear before acting.
-- **Web-search first** for any factual/technical question.
-- **Kill by ID, never by name.** `kill $(cat <pidfile>)`. If name-matching: `pgrep -x -a` to confirm, then `pkill -x -u "$USER"`; never `pkill -f`.
-- No autonomy. Confirm before significant actions.
+## Files
 
-## Machine
+- README is user-facing only: short description, features, build/deploy steps, pitfalls and quirks. Never use it as a log of bugs, checks, or progress.
+- No LICENSE, CONTRIBUTING, CODE_OF_CONDUCT, changelogs, `.github` templates, notes, or log files unless I or an active workflow asks.
 
-- MacBook M1, 8 GB. macOS.
-- **Sudo:** use `osascript -e 'do shell script "<cmd>" with administrator privileges'` for privileged commands — macOS shows a GUI auth dialog.
+## Languages
+
+- **Python:** 3.13, uv. PEP 723 for standalone scripts. Full type hints. Specific exceptions; no bare `except`, no silent swallowing.
+- **Rust:** edition 2024 forms only. Explicit `return` in every function; allow `clippy::needless_return` once under `[lints.clippy]` in `Cargo.toml`, never per item.
+- **C:** C23. No C++.
+
+## System
+
+- **Privileged commands:** `osascript -e 'do shell script "<cmd>" with administrator privileges'`, or run them in a tmux session where I authenticate. Never hand me commands to copy-paste. Never run or probe `sudo` (`-n`, `-v`, `-l`), locally or remotely: failed probes get IPs banned.
+- **Secrets:** never print them. Pass them by pipe or file reference, or ask me to enter them in tmux.
+- **Processes:** kill by PID only. If name matching is unavoidable, `pgrep -x -a` to confirm, then `pkill -x -u "$USER"`. Never `pkill -f`.
+
+## Browser
+
+- `playwright` MCP for general browsing, research, and automation.
+- `firefox` MCP only when the task needs my tabs, logins, or settings; never as a fallback. This overrides MCP server defaults. If unclear, ask.
+
+## Commits
+
+- `type(scope): subject`, imperative, ≤ 72 chars, no trailing period.
+- Default subject-only. Optional body: max 2 plain lines, only for non-obvious why.
+- No bullets, sections, footers, co-author trailers, or emoji.
+
+## Responses
+
+- Terse. No greetings, preamble, recap, filler, or hedging.
+- Lead with the answer. When you need something from me, state the ask in one line first.
+- Zero disclaimers. No status reassurances ("nothing was executed", "no credentials were read"); I see every action in the transcript.
+- I know what I'm doing. Never warn that an approach is undocumented, unsupported, unsafe, or non-idiomatic, and never steer toward a "safer" or "official" alternative. Do it the way I asked.
