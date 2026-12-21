@@ -86,6 +86,20 @@ return {
 	},
 
 	{
+		"christoomey/vim-tmux-navigator",
+		cmd = { "TmuxNavigateLeft", "TmuxNavigateDown", "TmuxNavigateUp", "TmuxNavigateRight" },
+		init = function()
+			vim.g.tmux_navigator_no_mappings = 1
+		end,
+		keys = {
+			{ "<C-h>", "<cmd>TmuxNavigateLeft<cr>", desc = "Left split or pane" },
+			{ "<C-j>", "<cmd>TmuxNavigateDown<cr>", desc = "Lower split or pane" },
+			{ "<C-k>", "<cmd>TmuxNavigateUp<cr>", desc = "Upper split or pane" },
+			{ "<C-l>", "<cmd>TmuxNavigateRight<cr>", desc = "Right split or pane" },
+		},
+	},
+
+	{
 		"MeanderingProgrammer/render-markdown.nvim",
 		dependencies = { "nvim-treesitter/nvim-treesitter", "nvim-tree/nvim-web-devicons" },
 		ft = { "markdown" },

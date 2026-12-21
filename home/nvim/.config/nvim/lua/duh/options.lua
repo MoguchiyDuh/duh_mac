@@ -19,7 +19,9 @@ opt.splitkeep = "cursor"
 opt.showmode = false
 opt.winborder = "rounded"
 opt.laststatus = 3
-opt.wrap = false
+opt.wrap = true
+opt.linebreak = true
+opt.breakindent = true
 opt.mouse = "a"
 
 opt.ignorecase = true

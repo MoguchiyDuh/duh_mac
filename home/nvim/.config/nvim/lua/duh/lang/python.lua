@@ -18,11 +18,12 @@ return {
 	plugins = {
 		{
 			"mfussenegger/nvim-dap-python",
-			ft = "python",
-			dependencies = { "mfussenegger/nvim-dap" },
 			config = function()
 				require("dap-python").setup("uv")
 			end,
 		},
 	},
+	dap = function()
+		require("lazy").load({ plugins = { "nvim-dap-python" } })
+	end,
 }

@@ -56,11 +56,6 @@ return {
 			{ "<leader>fb", function() Snacks.picker.buffers() end, desc = "Buffers" },
 			{ "<leader>fk", function() Snacks.picker.keymaps() end, desc = "Keymaps" },
 			{ "<leader>fp", function() Snacks.picker.commands() end, desc = "Commands" },
-			{ "<leader>fd", function() Snacks.picker.diagnostics() end, desc = "Diagnostics" },
-			{ "grr", function() Snacks.picker.lsp_references() end, desc = "References" },
-			{ "gri", function() Snacks.picker.lsp_implementations() end, desc = "Implementations" },
-			{ "grt", function() Snacks.picker.lsp_type_definitions() end, desc = "Type definition" },
-			{ "gO", function() Snacks.picker.lsp_symbols() end, desc = "Document symbols" },
 			{ "<leader>bd", function() Snacks.bufdelete() end, desc = "Close buffer" },
 			{ "<leader>gb", function() Snacks.gitbrowse() end, desc = "Open in browser" },
 			{ "<leader>N", function() Snacks.notifier.show_history() end, desc = "Notification history" },
@@ -69,51 +64,18 @@ return {
 	},
 
 	{
-		"folke/trouble.nvim",
-		cmd = "Trouble",
-		opts = {},
-		keys = {
-			{ "<leader>xx", "<cmd>Trouble diagnostics toggle<cr>", desc = "Diagnostics (Trouble)" },
-			{ "<leader>xX", "<cmd>Trouble diagnostics toggle filter.buf=0<cr>", desc = "Buffer diagnostics" },
-			{
-				"[q",
-				function()
-					if require("trouble").is_open() then
-						require("trouble").prev({ skip_groups = true, jump = true })
-					else
-						pcall(vim.cmd.cprevious)
-					end
-				end,
-				desc = "Previous item",
-			},
-			{
-				"]q",
-				function()
-					if require("trouble").is_open() then
-						require("trouble").next({ skip_groups = true, jump = true })
-					else
-						pcall(vim.cmd.cnext)
-					end
-				end,
-				desc = "Next item",
-			},
-		},
-	},
-
-	{
 		"folke/which-key.nvim",
 		event = "VeryLazy",
+		opts_extend = { "spec" },
 		opts = {
 			spec = {
 				{ "<leader>b", group = "buffer" },
 				{ "<leader>c", group = "code / colors" },
-				{ "<leader>d", group = "debug" },
 				{ "<leader>f", group = "find" },
 				{ "<leader>g", group = "git" },
 				{ "<leader>gc", group = "conflict" },
 				{ "<leader>s", group = "split" },
 				{ "<leader>u", group = "toggle" },
-				{ "<leader>x", group = "trouble" },
 			},
 		},
 	},

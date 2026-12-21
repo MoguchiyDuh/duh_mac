@@ -27,6 +27,12 @@ return {
 		"neovim/nvim-lspconfig",
 		lazy = false,
 		dependencies = { "Saghen/blink.cmp" },
+		keys = {
+			{ "gd", vim.lsp.buf.definition, desc = "Go to definition" },
+			{ "gD", vim.lsp.buf.declaration, desc = "Go to declaration" },
+			{ "<leader>ca", vim.lsp.buf.code_action, desc = "Code action" },
+			{ "<leader>e", vim.diagnostic.open_float, desc = "Line diagnostics" },
+		},
 		config = function()
 			vim.lsp.config("*", { capabilities = require("blink.cmp").get_lsp_capabilities() })
 			for name, config in pairs(require("duh.lang").servers) do

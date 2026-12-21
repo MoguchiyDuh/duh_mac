@@ -96,8 +96,12 @@ local function clear_backgrounds()
 end
 
 local function dynamic_dirs()
-	local state = vim.env.XDG_STATE_HOME or (vim.env.HOME .. "/.local/state")
-	local data = vim.env.XDG_DATA_HOME or (vim.env.HOME .. "/.local/share")
+	local function xdg(name, fallback)
+		local value = vim.env[name]
+		return value and value:sub(1, 1) == "/" and value or (vim.env.HOME .. fallback)
+	end
+	local state = xdg("XDG_STATE_HOME", "/.local/state")
+	local data = xdg("XDG_DATA_HOME", "/.local/share")
 	for _, dir in ipairs({ state .. "/duh/theme/nvim", data .. "/duh/nvim", data .. "/nvim/site" }) do
 		if vim.uv.fs_stat(dir .. "/colors/dynamic.lua") then
 			vim.opt.rtp:append(dir)

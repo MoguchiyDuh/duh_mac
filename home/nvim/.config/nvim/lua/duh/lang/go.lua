@@ -23,11 +23,9 @@ return {
 		},
 	},
 	plugins = {
-		{
-			"leoluz/nvim-dap-go",
-			ft = "go",
-			dependencies = { "mfussenegger/nvim-dap" },
-			opts = {},
-		},
+		{ "leoluz/nvim-dap-go", opts = {} },
 	},
+	dap = function()
+		require("lazy").load({ plugins = { "nvim-dap-go" } })
+	end,
 }

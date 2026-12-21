@@ -9,3 +9,5 @@ path=("$HOME/.local/bin" "$HOME/.cargo/bin" /opt/homebrew/opt/rustup/bin(N/) /op
 export EDITOR="nvim"
 export VISUAL="nvim"
 export MANPAGER="sh -c 'col -bx | bat -l man -p'"
+
+zsh-newuser-install() { :; }

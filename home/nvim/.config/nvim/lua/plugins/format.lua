@@ -3,6 +3,27 @@ return {
 		"stevearc/conform.nvim",
 		event = "BufWritePre",
 		cmd = "ConformInfo",
+		keys = {
+			{
+				"<leader>F",
+				function()
+					require("conform").format({ async = true, lsp_format = "fallback" })
+				end,
+				desc = "Format buffer",
+			},
+			{
+				"<leader>W",
+				function()
+					vim.b.duh_skip_format = true
+					local ok, err = pcall(vim.cmd.write)
+					vim.b.duh_skip_format = nil
+					if not ok then
+						vim.notify(tostring(err), vim.log.levels.ERROR)
+					end
+				end,
+				desc = "Save without formatting",
+			},
+		},
 		opts = function()
 			return {
 				formatters_by_ft = require("duh.lang").formatters,

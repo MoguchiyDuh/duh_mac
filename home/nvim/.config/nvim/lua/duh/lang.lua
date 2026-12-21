@@ -1,6 +1,29 @@
 local M = {
 	names = {},
-	parsers = {},
+	parsers = {
+		"bash",
+		"csv",
+		"diff",
+		"git_config",
+		"git_rebase",
+		"gitattributes",
+		"gitcommit",
+		"gitignore",
+		"ini",
+		"json",
+		"lua",
+		"luadoc",
+		"markdown",
+		"markdown_inline",
+		"printf",
+		"query",
+		"regex",
+		"toml",
+		"vim",
+		"vimdoc",
+		"xml",
+		"yaml",
+	},
 	servers = {},
 	formatters = {},
 	linters = {},
@@ -14,7 +37,11 @@ end
 
 local function absorb(name, spec)
 	table.insert(M.names, name)
-	vim.list_extend(M.parsers, spec.parsers or {})
+	for _, parser in ipairs(spec.parsers or {}) do
+		if not vim.tbl_contains(M.parsers, parser) then
+			table.insert(M.parsers, parser)
+		end
+	end
 	vim.list_extend(M.plugins, spec.plugins or {})
 	for server, def in pairs(spec.lsp or {}) do
 		if executable(def.bin) then

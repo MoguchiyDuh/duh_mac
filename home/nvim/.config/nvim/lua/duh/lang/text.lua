@@ -3,7 +3,12 @@ return {
 	lsp = {
 		taplo = { bin = "taplo" },
 		marksman = { bin = "marksman" },
-		biome = { bin = "biome", config = { filetypes = { "json", "jsonc" } } },
+		biome = {
+			bin = "biome",
+			config = {
+				filetypes = { "json", "jsonc", "javascript", "javascriptreact", "typescript", "typescriptreact" },
+			},
+		},
 	},
 	format = {
 		toml = { "taplo" },
